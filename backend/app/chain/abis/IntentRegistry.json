@@ -1,0 +1,281 @@
+[
+ {
+  "type": "constructor",
+  "inputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "count",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "deployer",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "get",
+  "inputs": [
+   {
+    "name": "id",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "",
+    "type": "tuple",
+    "internalType": "struct IntentRegistry.Intent",
+    "components": [
+     {
+      "name": "kind",
+      "type": "uint8",
+      "internalType": "enum IIntentRegistry.Kind"
+     },
+     {
+      "name": "status",
+      "type": "uint8",
+      "internalType": "enum IIntentRegistry.Status"
+     },
+     {
+      "name": "vendorId",
+      "type": "bytes32",
+      "internalType": "bytes32"
+     },
+     {
+      "name": "amount",
+      "type": "uint256",
+      "internalType": "uint256"
+     },
+     {
+      "name": "invoiceRef",
+      "type": "bytes32",
+      "internalType": "bytes32"
+     },
+     {
+      "name": "evidenceHash",
+      "type": "bytes32",
+      "internalType": "bytes32"
+     },
+     {
+      "name": "proposer",
+      "type": "address",
+      "internalType": "address"
+     },
+     {
+      "name": "createdAt",
+      "type": "uint64",
+      "internalType": "uint64"
+     }
+    ]
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "function",
+  "name": "record",
+  "inputs": [
+   {
+    "name": "kind",
+    "type": "uint8",
+    "internalType": "enum IIntentRegistry.Kind"
+   },
+   {
+    "name": "status",
+    "type": "uint8",
+    "internalType": "enum IIntentRegistry.Status"
+   },
+   {
+    "name": "vendorId",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "amount",
+    "type": "uint256",
+    "internalType": "uint256"
+   },
+   {
+    "name": "invoiceRef",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "evidenceHash",
+    "type": "bytes32",
+    "internalType": "bytes32"
+   },
+   {
+    "name": "proposer",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "id",
+    "type": "uint256",
+    "internalType": "uint256"
+   }
+  ],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "setStatus",
+  "inputs": [
+   {
+    "name": "id",
+    "type": "uint256",
+    "internalType": "uint256"
+   },
+   {
+    "name": "status",
+    "type": "uint8",
+    "internalType": "enum IIntentRegistry.Status"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "setVault",
+  "inputs": [
+   {
+    "name": "vault_",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+ },
+ {
+  "type": "function",
+  "name": "vault",
+  "inputs": [],
+  "outputs": [
+   {
+    "name": "",
+    "type": "address",
+    "internalType": "address"
+   }
+  ],
+  "stateMutability": "view"
+ },
+ {
+  "type": "event",
+  "name": "IntentRecorded",
+  "inputs": [
+   {
+    "name": "id",
+    "type": "uint256",
+    "indexed": true,
+    "internalType": "uint256"
+   },
+   {
+    "name": "kind",
+    "type": "uint8",
+    "indexed": false,
+    "internalType": "enum IIntentRegistry.Kind"
+   },
+   {
+    "name": "status",
+    "type": "uint8",
+    "indexed": false,
+    "internalType": "enum IIntentRegistry.Status"
+   },
+   {
+    "name": "vendorId",
+    "type": "bytes32",
+    "indexed": true,
+    "internalType": "bytes32"
+   },
+   {
+    "name": "amount",
+    "type": "uint256",
+    "indexed": false,
+    "internalType": "uint256"
+   },
+   {
+    "name": "invoiceRef",
+    "type": "bytes32",
+    "indexed": false,
+    "internalType": "bytes32"
+   },
+   {
+    "name": "evidenceHash",
+    "type": "bytes32",
+    "indexed": false,
+    "internalType": "bytes32"
+   },
+   {
+    "name": "proposer",
+    "type": "address",
+    "indexed": false,
+    "internalType": "address"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "event",
+  "name": "IntentStatusChanged",
+  "inputs": [
+   {
+    "name": "id",
+    "type": "uint256",
+    "indexed": true,
+    "internalType": "uint256"
+   },
+   {
+    "name": "status",
+    "type": "uint8",
+    "indexed": false,
+    "internalType": "enum IIntentRegistry.Status"
+   }
+  ],
+  "anonymous": false
+ },
+ {
+  "type": "error",
+  "name": "NotDeployer",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "NotVault",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "UnknownIntent",
+  "inputs": []
+ },
+ {
+  "type": "error",
+  "name": "VaultAlreadySet",
+  "inputs": []
+ }
+]
