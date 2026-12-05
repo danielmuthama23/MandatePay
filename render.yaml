@@ -1,6 +1,6 @@
-# Render Blueprint for the simulation-mode demo.
-# The browser talks to the Next.js service; Next.js proxies /api-proxy/*
-# to the backend over Render's private service network.
+# Render Blueprint for the MandatePay simulation demo.
+# The browser calls the Next.js service on the same origin. Next.js proxies
+# /api-proxy/* to the FastAPI service over Render's private service network.
 services:
   - type: web
     name: mandatepay-api
