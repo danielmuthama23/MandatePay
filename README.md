@@ -173,7 +173,18 @@ make backend & make frontend
 
 The two keys above are anvil's public test keys. Never use them anywhere real.
 
-### C. Aevum testnet
+### C. Deploy to Render with a Blueprint
+
+The repository includes a [`render.yaml`](render.yaml) Blueprint that creates two services in simulation mode:
+
+- **mandatepay-api** runs the FastAPI backend.
+- **mandatepay-web** serves the Next.js dashboard and proxies API requests to the backend over Render's private service network.
+
+Push the Blueprint to GitHub, then in the Render Dashboard choose **New → Blueprint**, connect the MandatePay repository, select the branch containing `render.yaml`, review the services, and choose **Deploy Blueprint**. No blockchain RPC, wallet key, or LLM API key is needed for the default rules-based demo. To use the optional Anthropic agent, add `ANTHROPIC_API_KEY` to the API service in Render.
+
+This Blueprint is for the simulation demo. Invoice and decision state is kept in backend memory and resets if the service restarts, so configure persistent storage before using it for ongoing workflows. See the [Render Blueprint guide](https://render.com/docs/infrastructure-as-code) for the setup flow.
+
+### D. Aevum testnet
 
 The Aevum RPC URL, chain id, explorer URL, the tUSD8 address and the ERC-8004 registry address come from the hackathon starter kit (Discord). Fill them in:
 
