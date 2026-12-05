@@ -178,7 +178,7 @@ The two keys above are anvil's public test keys. Never use them anywhere real.
 The repository includes a [`render.yaml`](render.yaml) Blueprint that creates two services in simulation mode:
 
 - **mandatepay-api** runs the FastAPI backend.
-- **mandatepay-web** serves the Next.js dashboard and proxies API requests to the backend over Render's private service network.
+- **mandatepay-web** serves the Next.js dashboard and proxies API requests to the API service's public Render URL. This supports Render's free web-service plan, whose services cannot receive private-network requests.
 
 Push the Blueprint to GitHub, then in the Render Dashboard choose **New → Blueprint**, connect the MandatePay repository, select the branch containing `render.yaml`, review the services, and choose **Deploy Blueprint**. No blockchain RPC, wallet key, or LLM API key is needed for the default rules-based demo. To use the optional Anthropic agent, add `ANTHROPIC_API_KEY` to the API service in Render.
 

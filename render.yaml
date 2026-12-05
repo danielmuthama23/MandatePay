@@ -1,6 +1,7 @@
 # Render Blueprint for the MandatePay simulation demo.
 # The browser calls the Next.js service on the same origin. Next.js proxies
-# /api-proxy/* to the FastAPI service over Render's private service network.
+# /api-proxy/* to the FastAPI service's public Render URL. Free services
+# cannot receive private-network traffic from other services.
 services:
   - type: web
     name: mandatepay-api
@@ -35,4 +36,4 @@ services:
         fromService:
           type: web
           name: mandatepay-api
-          property: hostport
+          envVarKey: RENDER_EXTERNAL_URL
