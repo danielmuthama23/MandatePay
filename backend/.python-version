@@ -1,0 +1,2 @@
+# Keep Render deployments on the tested Python minor version.
+3.12.12
