@@ -10,6 +10,8 @@ MandatePay keeps the speed and removes the trust problem. **The agent reads and 
 
 > Status: hackathon build. The contracts and the backend are tested (see [Verification](#verification)). It has **not** been deployed to the Aevum testnet from this repository yet, and the contracts are **not audited**. See [Known limits](#known-limits-and-honest-notes).
 
+![MandatePay overview: an AI reviews invoices while smart contracts enforce spending limits, protect vendor payments, and record evidence.](<screenshots/MandatePay_ Smart Contract Security.png>)
+
 ---
 
 ## What it does
@@ -38,6 +40,40 @@ MandatePay keeps the speed and removes the trust problem. **The agent reads and 
 | 8 | INV-3001 (above PO), INV-3003 (unknown vendor) | flags | records the flag |
 
 Scenario 4 is the one to show on stage. The Office view and the "Simulate a fooled agent" switch make it visible.
+
+## Product screenshots
+
+The dashboard brings invoice review, policy evidence, spending controls, and the audit feed into one workspace. These screenshots show the main views included in the project.
+
+### Invoice inbox and mandate controls
+
+The inbox shows the invoice queue and current status. The mandate panel exposes the active session key, spend limits, vendor caps, and agent revocation control.
+
+![MandatePay invoice dashboard with invoice inbox, mandate limits, and transaction feed.](<screenshots/Screenshot 2026-12-05 at 12-24-05 MandatePay.png>)
+
+### Invoice decision and evidence
+
+The decision view shows the invoice details, retrieved contract and policy passages, the agent's cited reasoning, and the resulting contract action.
+
+![MandatePay invoice decision view with cited evidence and transaction result.](<screenshots/Screenshot 2026-12-05 at 12-08-36 MandatePay.png>)
+
+### Office view
+
+The Office view provides a visual walkthrough of the invoice moving through the review and enforcement steps. It is a presentation layer; the backend and contracts make the decisions.
+
+![MandatePay Office view showing the agent, contract library, mandate vault, and owner desk.](<screenshots/Screenshot 2026-12-05 at 12-08-18 MandatePay.png>)
+
+### Knowledge base
+
+The knowledge base makes vendor contract terms, purchase orders, and policy clauses searchable and shows the source passages returned to the agent.
+
+![MandatePay searchable knowledge base with vendor contract and policy clauses.](<screenshots/Screenshot 2026-12-05 at 12-24-33 MandatePay.png>)
+
+### Invoice review workspace
+
+The review workspace pairs a selected invoice with its decision panel and owner controls, including the option to simulate a fooled agent for the prompt-injection demo.
+
+![MandatePay invoice review workspace with decision panel, owner controls, and simulation toggle.](<screenshots/Screenshot 2026-12-05 at 12-09-06 MandatePay.png>)
 
 ---
 
