@@ -1,0 +1,35 @@
+# Render Blueprint for the simulation-mode demo.
+# The frontend proxies API requests over Render's private service network.
+services:
+  - type: web
+    name: mandatepay-api
+    runtime: python
+    region: singapore
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: MANDATEPAY_MODE
+        value: simulation
+      - key: CORS_ORIGINS
+        value: http://localhost:3000,http://127.0.0.1:3000
+
+  - type: web
+    name: mandatepay-web
+    runtime: node
+    region: singapore
+    plan: free
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        value: /api-proxy
+      - key: MANDATEPAY_API_HOST
+        fromService:
+          type: web
+          name: mandatepay-api
+          property: hostport
